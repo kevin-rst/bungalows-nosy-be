@@ -38,3 +38,15 @@ CREATE TABLE reservation (
     CHECK (depart > arrivee)
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+-- Périodes de saison (bornes MM-JJ incluses, répétées chaque année).
+CREATE TABLE saison (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom         TEXT    NOT NULL CHECK (nom IN ('basse', 'moyenne', 'haute')),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0), -- en pourcentage (100, 120, 150)
+    debut       TEXT    NOT NULL,                         -- format MM-JJ (inclus)
+    fin         TEXT    NOT NULL,                         -- format MM-JJ (inclus)
+    CHECK (fin >= debut)
+);
+
+

@@ -17,3 +17,12 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-02-16', '2026-02-19', 3, 1, 'CONFIRMEE', 712500, 18000, 214000, '2026-01-10'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-05-11', '2026-05-14', 4, 0, 'CONFIRMEE', 855000, 24000, 257000, '2026-04-01'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-09-07', '2026-09-10', 4, 2, 'CONFIRMEE', 1125000, 24000, 338000, '2026-08-01');
+
+INSERT INTO saison (nom, coefficient, debut, fin) VALUES
+ ('haute',   150, '01-01', '01-05'),
+ ('basse',   100, '01-06', '04-30'),
+ ('moyenne', 120, '05-01', '07-14'),
+ ('haute',   150, '07-15', '09-15'),
+ ('moyenne', 120, '09-16', '11-30'),
+ ('basse',   100, '12-01', '12-14'),
+ ('haute',   150, '12-15', '12-31');
