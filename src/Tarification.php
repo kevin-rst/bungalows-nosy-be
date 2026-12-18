@@ -162,13 +162,7 @@ final class Tarification
 
         return $valeurAcompte;
     }
-}
-
-use PDO;
-use RuntimeException;
-
-final class Tarification
-{
+    
     public static function coefficientSaison(PDO $db, string $nuit): int
     {
         $mmJj = substr($nuit, 5, 5);
