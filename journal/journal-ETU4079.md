@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1   | 18/12 12h27  | 1      | Ajout filtre des réservations           | 5219f39        |                                                                                  |          |
 | 2   | 18/12 12h38   | 1      | Ajout de la deuxieme critere "fermeture" | a0aaba5        | Bungalow: vanille<br />Periode: 2027-03-02 -> 2027-03-08                         |          |
 | 3   | 18/12 12h44   | 1      | Fonction estDisponible()                 | e994634        |                                                                                  |          |
+| 4   | 18/12 13h43   | 2      | Creation relation                        |                |                                                                                  |          |
 
 ## Relectures croisées
 
@@ -34,8 +35,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-| ------ | -------------- | ---- |
-| 1      | `niveau-1`   |      |
-| 2      | `niveau-2`   |      |
-| 3      | `niveau-3`   |      |
+| Niveau | Étiquette Git | Hash    |
+| ------ | -------------- | ------- |
+| 1      | `niveau-1`   | 828fe26 |
+| 2      | `niveau-2`   |         |
+| 3      | `niveau-3`   |         |

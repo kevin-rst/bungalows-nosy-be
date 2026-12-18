@@ -38,3 +38,15 @@ CREATE TABLE reservation (
     CHECK (depart > arrivee)
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+CREATE TABLE type_remise (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL
+);
+
+CREATE TABLE remise (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_type_remise INTEGER NOT NULL REFERENCES type_remise(id),
+    valeur_remise INTEGER NOT NULL,
+    condition INTEGER
+);
