@@ -15,14 +15,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée                        | Hash du commit | Jeu d'essai vérifié                                                            | Remarque |
-| --- | ------------- | ------ | ---------------------------------------- | -------------- | -------------------------------------------------------------------------------- | -------- |
-| 0   | 18/12 12h20  | 1      | Contrôle de chevauchement de séjour    | 07b71e9        | Période 1: 2025-11-03 → 2025-11-06<br />Période 2: 2025-11-04 → 2025-11-07 |          |
-| 1   | 18/12 12h27  | 1      | Ajout filtre des réservations           | 5219f39        |                                                                                  |          |
-| 2   | 18/12 12h38   | 1      | Ajout de la deuxieme critere "fermeture" | a0aaba5        | Bungalow: vanille<br />Periode: 2027-03-02 -> 2027-03-08                         |          |
-| 3   | 18/12 12h44   | 1      | Fonction estDisponible()                 | e994634        |                                                                                  |          |
-| 4   | 18/12 13h43   | 2      | Creation relation                        | 59075b9        |                                                                                  |          |
-| 5   | 18/12 14h05   | 2      | Ajouter fonction, getNbSejour()          |                |                                                                                  |          |
+| N° | Date et heure | Niveau | Tâche réalisée                                       | Hash du commit | Jeu d'essai vérifié                                                            | Remarque |
+| --- | ------------- | ------ | ------------------------------------------------------- | -------------- | -------------------------------------------------------------------------------- | -------- |
+| 0   | 18/12 12h20  | 1      | Contrôle de chevauchement de séjour                   | 07b71e9        | Période 1: 2025-11-03 → 2025-11-06<br />Période 2: 2025-11-04 → 2025-11-07 |          |
+| 1   | 18/12 12h27  | 1      | Ajout filtre des réservations                          | 5219f39        |                                                                                  |          |
+| 2   | 18/12 12h38   | 1      | Ajout de la deuxieme critere "fermeture"                | a0aaba5        | Bungalow: vanille<br />Periode: 2027-03-02 -> 2027-03-08                         |          |
+| 3   | 18/12 12h44   | 1      | Fonction estDisponible()                                | e994634        |                                                                                  |          |
+| 4   | 18/12 13h43   | 2      | Creation relation                                       | 59075b9        |                                                                                  |          |
+| 5   | 18/12 14h05   | 2      | Ajouter fonction, getNbSejour()                         | 20532db        |                                                                                  |          |
+| 6   | 18/12 14h20   | 2      | Ajouter fonction, aUneNuitHauteSaison() et getRemises() |                |                                                                                  |          |
 
 ## Relectures croisées
 

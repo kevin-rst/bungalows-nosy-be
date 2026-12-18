@@ -9,18 +9,71 @@ final class Tarification
 {
     public static function getNbSejours($demande, $dateJour)
     {
+        $db = Base::ouvrir();
+
         $client = trim(strtolower($demande['nom_client']));
         $query = "SELECT * FROM reservation WHERE nom_client = ? AND statut = 'CONFIRMEE' AND depart <= ?";
         $stmt = $db->prepare($query);
         $stmt->execute([$client, $dateJour]);
         $resultat = $stmt->fetchAll();
 
-        return $resultat.count();
+        return count($resultat);
     }
-    
-    // public static function getRemises($demande, $dateJour)
-    // {
-    //     $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
 
-    // } 
+    public static function getTypeRemise()
+    {
+        $db = Base::ouvrir();
+
+        $query = "SELECT * FROM type_remise";
+        $stmt = $db->prepare($query);
+        $stmt->execute();
+        $resultat = $stmt->fetchAll();
+
+        return $resultat;
+    }
+
+    private static function aUneNuitHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            $mmjj = substr($nuit, 5);
+            if (($mmjj >= '07-15' && $mmjj <= '09-15') || $mmjj >= '12-15' || $mmjj <= '01-05') {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static function getRemises($demande, $dateJour)
+    {
+        $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+        $nbNuits = count($nuits);
+        $nbSejour = self::getNbSejours($demande, $dateJour);
+        $hauteSaison = self::aUneNuitHauteSaison($nuits);
+        $types = self::getTypeRemise();
+
+        $db = Base::ouvrir();
+        $stmt = $db->prepare(
+            "SELECT r.*, t.libelle
+             FROM remise r
+             JOIN type_remise t ON t.id = r.id_type_remise
+             WHERE r.id_type_remise = ? AND r.condition <= ?"
+        );
+
+        $remises = [];
+        foreach ($types as $type) {
+            if ($type['libelle'] === 'longue duree') {
+                $critere = $nbNuits;
+            } elseif ($type['libelle'] === 'fidelite' && !$hauteSaison) {
+                $critere = $nbSejour;
+            } else {
+                continue;
+            }
+
+            $stmt->execute([$type['id'], $critere]);
+            $remises = array_merge($remises, $stmt->fetchAll());
+        }
+
+        return $remises;
+    } 
 }
