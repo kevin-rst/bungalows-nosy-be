@@ -27,3 +27,5 @@ INSERT INTO remise (id_type_remise, valeur_remise, condition) VALUES
 (2, 8, 5);
 
 INSERT INTO taxe (valeur, nbNuit) VALUES (2000, 7);
+
+INSERT INTO acompte (taux, ecart_nuit) VALUES (30, 7);

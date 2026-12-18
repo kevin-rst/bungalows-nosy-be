@@ -57,3 +57,8 @@ CREATE TABLE taxe (
     nbNuit INTEGER  
 );
 
+CREATE TABLE acompte (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux INTEGER(10,2) NOT NULL,
+    ecart_nuit INTEGER NOT NULL
+);
