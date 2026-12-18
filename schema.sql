@@ -62,3 +62,31 @@ CREATE TABLE acompte (
     taux INTEGER(10,2) NOT NULL,
     ecart_nuit INTEGER NOT NULL
 );
+-- Périodes de saison (bornes MM-JJ incluses, répétées chaque année).
+CREATE TABLE saison (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom         TEXT    NOT NULL CHECK (nom IN ('basse', 'moyenne', 'haute')),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0), -- en pourcentage (100, 120, 150)
+    debut       TEXT    NOT NULL,                         -- format MM-JJ (inclus)
+    fin         TEXT    NOT NULL,                         -- format MM-JJ (inclus)
+    sejour_min  INTEGER NOT NULL DEFAULT 1 CHECK (sejour_min >= 1),
+    CHECK (fin >= debut)
+);
+
+CREATE TABLE weekend (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour        INTEGER NOT NULL CHECK (jour BETWEEN 1 AND 7),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0)
+);
+
+-- Périodes de séjour minimal spéciales (bornes MM-JJ incluses).
+CREATE TABLE sejour_minimal (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    debut     TEXT    NOT NULL, -- format MM-JJ (inclus)
+    fin       TEXT    NOT NULL, -- format MM-JJ (inclus)
+    nuits_min INTEGER NOT NULL CHECK (nuits_min >= 1),
+    motif     TEXT,
+    CHECK (fin >= debut)
+);
+
+
