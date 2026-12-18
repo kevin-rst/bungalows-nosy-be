@@ -24,7 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4   | 18/12 13h43   | 2      | Creation relation                                       | 59075b9        |                                                                                  |          |
 | 5   | 18/12 14h05   | 2      | Ajouter fonction, getNbSejour()                         | 20532db        |                                                                                  |          |
 | 6   | 18/12 14h20   | 2      | Ajouter fonction, aUneNuitHauteSaison() et getRemises() | 48d69a9        |                                                                                  |          |
-| 7   | 18/12 14h41   | 2      | Ajouter fonction getActualRemise()                      |                |                                                                                  |          |
+| 7   | 18/12 14h41   | 2      | Ajouter fonction getActualRemise()                      | 1c1f2ae        |                                                                                  |          |
+| 8   | 18/12 14h49   | 2      | Ajouter fonction net()                                  |                |                                                                                  |          |
 
 ## Relectures croisées
 

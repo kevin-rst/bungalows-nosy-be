@@ -95,4 +95,12 @@ final class Tarification
 
         return $meilleure;
     }
+
+    public static function net($sousTotal, $demande, $dateJour)
+    {
+        $remise = self::getActualRemise($demande, $dateJour);
+        $valeurRemise = ($sousTotal * $remise['valeur_remise'])/100;
+
+        return $sousTotal - $valeurRemise;
+    }
 }
