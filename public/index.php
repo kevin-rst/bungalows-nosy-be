@@ -55,11 +55,6 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-/**
- * Valide une demande, contrôle disponibilité et séjour minimal, puis calcule le devis.
- *
- * @return array{erreurs: array<int, string>, devis?: array<string, mixed>}
- */
 function evaluerDemande(PDO $db, array $saisie, string $jour, bool $verifierDispo = true): array
 {
     $stmt = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
@@ -200,9 +195,5 @@ Flight::route('POST /annuler/@id', function (string $id): void {
         ],
     ]);
 });
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
