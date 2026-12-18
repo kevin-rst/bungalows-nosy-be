@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 namespace Bungalows;
-use Bungalows\Base;
-use Bungalows\Dates;
+
+use PDO;
+use RuntimeException;
 
 final class Tarification
 {
@@ -11,13 +12,12 @@ final class Tarification
     {
         $db = Base::ouvrir();
 
-        $client = trim(strtolower($demande['nom_client']));
-        $query = "SELECT * FROM reservation WHERE nom_client = ? AND statut = 'CONFIRMEE' AND depart <= ?";
+        $email = trim(strtolower((string) ($demande['email'] ?? '')));
+        $query = "SELECT COUNT(*) FROM reservation WHERE LOWER(TRIM(email)) = ? AND statut = 'CONFIRMEE' AND depart <= ?";
         $stmt = $db->prepare($query);
-        $stmt->execute([$client, $dateJour]);
-        $resultat = $stmt->fetchAll();
+        $stmt->execute([$email, $dateJour]);
 
-        return count($resultat);
+        return (int) $stmt->fetchColumn();
     }
 
     public static function getTypeRemise()
@@ -96,12 +96,19 @@ final class Tarification
         return $meilleure;
     }
 
-    public static function net($sousTotal, $demande, $dateJour)
+    public static function valeurRemise(int $sousTotal, $demande, $dateJour): int
     {
         $remise = self::getActualRemise($demande, $dateJour);
-        $valeurRemise = ($sousTotal * $remise['valeur_remise'])/100;
+        if ($remise === null) {
+            return 0;
+        }
 
-        return $sousTotal - $valeurRemise;
+        return intdiv($sousTotal * (int) $remise['valeur_remise'] + 50, 100);
+    }
+
+    public static function net($sousTotal, $demande, $dateJour)
+    {
+        return $sousTotal - self::valeurRemise((int) $sousTotal, $demande, $dateJour);
     }
 
     public static function getTaxes()
@@ -116,22 +123,21 @@ final class Tarification
         return $resultat;
     }
 
-    public static function total($demande, $dateJour)
+    public static function taxe($demande): int
     {
         $taxes = self::getTaxes();
-        $net = self::net($demande, $dateJour);
-        
-        $nbJours = Dates::ecartJours($demande['arrivee'], $demande['depart']);
-
         $taxe = $taxes[0];
-        if ($nbJours > 7) 
-        {
-            $taxe['valeur'] = $taxe['valeur']*7;
-        } else {
-            $taxe['valeur'] = $taxe['valeur']*$nbJours;
-        }
 
-        return $net+$taxe['valeur'];
+        $nbJours = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+        $maxNuits = (int) ($taxe['nbNuit'] ?? 7);
+        $nuitsTaxables = min($nbJours, $maxNuits);
+
+        return (int) $taxe['valeur'] * (int) $demande['adultes'] * $nuitsTaxables;
+    }
+
+    public static function total($sousTotal, $demande, $dateJour)
+    {
+        return self::net($sousTotal, $demande, $dateJour) + self::taxe($demande);
     }
 
     public static function getAcompte()
@@ -153,14 +159,14 @@ final class Tarification
         $acompte = $acomptes[0];
         $net = self::net($sousTotal, $demande, $dateJour);
 
-        if ($nbAvantArrivee <= 7)
-        {
-            $valeurAcompte = intdiv($net * $acompte['valeur'] + 50 , 100);
-        } else {
-            $valeurAcompte = $net;
+        if ($nbAvantArrivee < (int) $acompte['ecart_nuit']) {
+            return $net;
         }
 
-        return $valeurAcompte;
+        $taux = (int) $acompte['taux'];
+        $valeurAcompte = intdiv($net * $taux + 99999, 100000) * 1000;
+
+        return min($net, $valeurAcompte);
     }
     
     public static function coefficientSaison(PDO $db, string $nuit): int

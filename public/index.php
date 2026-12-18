@@ -83,13 +83,30 @@ Flight::route('POST /devis', function (): void {
     }
 
     $prixNuits = Tarification::calculerPrixNuits($db, (int) $bungalow['prix_base'], $saisie['arrivee'], $saisie['depart']);
+    $sousTotal = $prixNuits['sous_total'];
+
+    $remise = Tarification::getActualRemise($saisie, $jour);
+    $valeurRemise = Tarification::valeurRemise($sousTotal, $saisie, $jour);
+    $libelleRemise = $remise
+        ? sprintf('Remise (%s %d %%)', $remise['libelle'], (int) $remise['valeur_remise'])
+        : 'Remise';
+
+    $net = Tarification::net($sousTotal, $saisie, $jour);
+    $taxe = Tarification::taxe($saisie);
+    $total = Tarification::total($sousTotal, $saisie, $jour);
+    $acompte = Tarification::acompte($sousTotal, $saisie, $jour);
 
     page([
         'saisie' => $saisie,
         'resultat' => [
             'lignes' => [
                 ['Nombre de nuits', (string) count($prixNuits['detail'])],
-                ['Sous-total', $prixNuits['sous_total']],
+                ['Sous-total', $sousTotal],
+                [$libelleRemise, $remise ? -$valeurRemise : 'Aucune'],
+                ['Net', $net],
+                ['Taxe de séjour (sur place)', $taxe],
+                ['Total', $total],
+                ['Acompte à verser (en ligne)', $acompte],
             ],
             'detail' => $prixNuits['detail'],
             'reservable' => false,
