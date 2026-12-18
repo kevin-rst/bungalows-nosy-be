@@ -20,16 +20,16 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | --- | ----------- | -------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------- | -------------------------------------------- | -------------- |
 | 0   | 2026-12-18  | Antigravity, ChatGPT | Condition de chevauchement de deux périodes                                          | Modifiée                                 | Comparer date de départ avec date arrivée | Période 1: 2025-11-03 → 2025-11-06        | 96a3a77        |
 | 1   | 18/12 14h42 | ChatGPT              | Comment fait on pour savoir si toutes les colonnes d'un tableau sont identique ou non | rejetée                                  | Boucle et comparaison des indices i et i+1  |                                              | 1c1f2ae        |
-| 2   |             |                      |                                                                                       |                                           |                                             |                                              |                |
+| 2   | 18/12 16h26 | Antigravity          | Pouvez vous expliquer la règle numero 15                                             | gardée                                   |                                             |                                              |                |
 | 3   |             |                      |                                                                                       |                                           |                                             |                                              |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : dans la comparaison des dates de chevauchement.
+2. Une chose comprise grâce à elle : la transaction
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R15 ?
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [X] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.
