@@ -27,9 +27,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7   | 18/12 14h41   | 2      | Ajouter fonction getActualRemise()                      | 1c1f2ae        |                                                                                  |          |
 | 8   | 18/12 14h49   | 2      | Ajouter fonction net()                                  | 6940fa8        |                                                                                  |          |
 | 9   | 18/12 14h57   | 2      | Creation relation Taxe                                  | 35ef647        |                                                                                  |          |
-| 10  | 18/12 15h01   | 2      | Ajout fonction getTaxes()                               |                |                                                                                  |          |
-| 11  | 18/12 15h08   | 2      | Ajout fonction total()                                  |                |                                                                                  |          |
-| 12  | 18/12 15h14   | 2      | Creation relation Acompte                               |                |                                                                                  |          |
+| 10  | 18/12 15h01   | 2      | Ajout fonction getTaxes()                               | 8ce25ea        |                                                                                  |          |
+| 11  | 18/12 15h08   | 2      | Ajout fonction total()                                  | f160995        |                                                                                  |          |
+| 12  | 18/12 15h14   | 2      | Creation relation Acompte                               | b9331a4        |                                                                                  |          |
 
 ## Relectures croisées
 

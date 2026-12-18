@@ -133,4 +133,16 @@ final class Tarification
 
         return $net+$taxe['valeur'];
     }
+
+    public static function getAcompte()
+    {
+        $db = Base::ouvrir();
+
+        $query = "SELECT * FROM acompte";
+        $stmt = $db->prepare($query);
+        $stmt->execute();
+        $resultat = $stmt->fetchAll();
+
+        return $resultat;
+    }
 }
