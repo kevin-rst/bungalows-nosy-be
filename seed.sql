@@ -25,3 +25,5 @@ INSERT INTO remise (id_type_remise, valeur_remise, condition) VALUES
 (1, 15, 14),
 (2, 5, 2),
 (2, 8, 5);
+
+INSERT INTO taxe (valeur, nbNuit) VALUES (2000, 7);

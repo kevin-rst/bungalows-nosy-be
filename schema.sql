@@ -50,3 +50,10 @@ CREATE TABLE remise (
     valeur_remise INTEGER NOT NULL,
     condition INTEGER
 );
+
+CREATE TABLE taxe (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    valeur INTEGER NOT NULL,
+    nbNuit INTEGER  
+);
+
