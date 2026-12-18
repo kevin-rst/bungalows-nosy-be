@@ -115,4 +115,22 @@ final class Tarification
 
         return $resultat;
     }
+
+    public static function total($demande, $dateJour)
+    {
+        $taxes = self::getTaxes();
+        $net = self::net($demande, $dateJour);
+        
+        $nbJours = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+
+        $taxe = $taxes[0];
+        if ($nbJours > 7) 
+        {
+            $taxe['valeur'] = $taxe['valeur']*7;
+        } else {
+            $taxe['valeur'] = $taxe['valeur']*$nbJours;
+        }
+
+        return $net+$taxe['valeur'];
+    }
 }

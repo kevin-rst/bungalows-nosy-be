@@ -28,6 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8   | 18/12 14h49   | 2      | Ajouter fonction net()                                  | 6940fa8        |                                                                                  |          |
 | 9   | 18/12 14h57   | 2      | Creation relation Taxe                                  | 35ef647        |                                                                                  |          |
 | 10  | 18/12 15h01   | 2      | Ajout fonction getTaxes()                               |                |                                                                                  |          |
+| 11  | 18/12 15h08   | 2      | Ajout fonction total()                                  |                |                                                                                  |          |
 
 ## Relectures croisées
 
