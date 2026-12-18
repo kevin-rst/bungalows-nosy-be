@@ -11,10 +11,11 @@ final class ValidationDemande
         $depart = (string) ($demande['depart'] ?? '');
         $erreurs = self::validerDates($demande, $jour);
 
-        // Section 2.4 : si une date est invalide, seul ce refus s'affiche
         if (Dates::lire($arrivee) === null || Dates::lire($depart) === null || Dates::lire($jour) === null) {
             return $erreurs;
         }
+
+        array_push($erreurs, ...self::verifierDureeEtAdulte($demande));
 
         if ($capacite === null) {
             $erreurs[] = 'Bungalow inexistant.';
@@ -70,5 +71,23 @@ final class ValidationDemande
         }
 
         return null;
+    }
+
+
+    public static function verifierDureeEtAdulte(array $demande): array
+    {
+        $erreurs = [];
+        $arrivee = (string) ($demande['arrivee'] ?? '');
+        $depart = (string) ($demande['depart'] ?? '');
+
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = "Un séjour ne peut pas dépasser 30 nuits.";
+        }
+
+        if ((int) ($demande['adultes'] ?? 0) < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+
+        return $erreurs;
     }
 }

@@ -52,8 +52,6 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
-Flight::route('POST /', fn() => page());
-
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
