@@ -9,7 +9,7 @@
 | ------ | ---------- | ---------- |
 | 1      | Kevin-4170 | Manoa-4079 |
 | 2      | Kevin-4170 | Manoa-4079 |
-| 3      |            |            |
+| 3      | Kevin-4170 | Manoa-4079 |
 
 ## Architecture choisie
 

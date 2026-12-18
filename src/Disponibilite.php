@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 namespace Bungalows;
 use Bungalows\Base;
+use Bungalows\Dates;
+use PDO;
 
 final class Disponibilite
 {
-    public static function chevauche($demande)
+    public static function chevauche($demande, ?PDO $db = null)
     {
-        $db = Base::ouvrir();
+        $db = $db ?? Base::ouvrir();
         $query = "SELECT COUNT(*) FROM reservation WHERE id_bungalow = ? AND arrivee < ? AND depart > ? AND statut = 'CONFIRMEE'";
         $stmt = $db->prepare($query);
         $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
@@ -16,9 +18,9 @@ final class Disponibilite
         return $stmt->fetchColumn() > 0;
     }
 
-    public static function blocage($demande)
+    public static function blocage($demande, ?PDO $db = null)
     {
-        $db = Base::ouvrir();
+        $db = $db ?? Base::ouvrir();
         $query = "SELECT COUNT(*) FROM fermeture WHERE id_bungalow = ? AND debut < ? AND fin > ?";
         $stmt = $db->prepare($query);
         $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
@@ -26,7 +28,7 @@ final class Disponibilite
         return $stmt->fetchColumn() > 0;
     }
 
-    public static function estDisponible($demande) 
+    public static function estDisponible($demande, ?PDO $db = null) 
     {
         $erreurs = [];
 
