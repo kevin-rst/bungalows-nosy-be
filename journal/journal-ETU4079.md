@@ -31,7 +31,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11  | 18/12 15h08   | 2      | Ajout fonction total()                                   | f160995        |                                                                                  |          |
 | 12  | 18/12 15h14   | 2      | Creation relation Acompte                                | b9331a4        |                                                                                  |          |
 | 13  | 18/12 15h25   | 2      | Ajout fonction acompte()                                 | 1295c3c        |                                                                                  |          |
-| 14  | 18/12 15h58   | 3      | Ajustement, chevauche(),<br />blocage(), estDisponible() |                |                                                                                  |          |
+| 14  | 18/12 15h58   | 3      | Ajustement, chevauche(),<br />blocage(), estDisponible() | a016758        |                                                                                  |          |
+| 15  | 18/12 16/13   | 3      | Completion de R15                                        |                |                                                                                  |          |
 
 ## Relectures croisées
 

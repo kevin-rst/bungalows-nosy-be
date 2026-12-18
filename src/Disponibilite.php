@@ -2,8 +2,7 @@
 declare(strict_types=1);
 
 namespace Bungalows;
-use Bungalows\Base;
-use Bungalows\Dates;
+
 use PDO;
 
 final class Disponibilite
@@ -14,7 +13,7 @@ final class Disponibilite
         $query = "SELECT COUNT(*) FROM reservation WHERE id_bungalow = ? AND arrivee < ? AND depart > ? AND statut = 'CONFIRMEE'";
         $stmt = $db->prepare($query);
         $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
-        
+
         return $stmt->fetchColumn() > 0;
     }
 
@@ -28,15 +27,16 @@ final class Disponibilite
         return $stmt->fetchColumn() > 0;
     }
 
-    public static function estDisponible($demande, ?PDO $db = null) 
+    public static function estDisponible($demande, ?PDO $db = null)
     {
+        $db = $db ?? Base::ouvrir();
         $erreurs = [];
 
-        if (self::chevauche($demande)) {
+        if (self::chevauche($demande, $db)) {
             $erreurs[] = "Une réservation a déjà été confirmée à cette date.";
         }
 
-        if (self::blocage($demande)) {
+        if (self::blocage($demande, $db)) {
             $erreurs[] = "Le bungalow est fermé à cette date.";
         }
 
