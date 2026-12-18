@@ -145,4 +145,21 @@ final class Tarification
 
         return $resultat;
     }
+
+    public static function acompte($sousTotal, $demande, $dateJour)
+    {
+        $acomptes = self::getAcompte();
+        $nbAvantArrivee = Dates::ecartJours($dateJour, $demande['arrivee']);
+        $acompte = $acomptes[0];
+        $net = self::net($sousTotal, $demande, $dateJour);
+
+        if ($nbAvantArrivee <= 7)
+        {
+            $valeurAcompte = intdiv($net * $acompte['valeur'] + 50 , 100);
+        } else {
+            $valeurAcompte = $net;
+        }
+
+        return $valeurAcompte;
+    }
 }

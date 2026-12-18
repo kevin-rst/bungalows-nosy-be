@@ -30,6 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 10  | 18/12 15h01   | 2      | Ajout fonction getTaxes()                               | 8ce25ea        |                                                                                  |          |
 | 11  | 18/12 15h08   | 2      | Ajout fonction total()                                  | f160995        |                                                                                  |          |
 | 12  | 18/12 15h14   | 2      | Creation relation Acompte                               | b9331a4        |                                                                                  |          |
+| 13  | 18/12 15h25   | 2      | Ajout fonction acompte()                                |                |                                                                                  |          |
 
 ## Relectures croisées
 
