@@ -31,11 +31,11 @@ final class Disponibilite
         $erreurs = [];
 
         if (self::chevauche($demande)) {
-            $erreurs[] = ["Une réservation a déjà été confirmée à cette date."];
-        } 
+            $erreurs[] = "Une réservation a déjà été confirmée à cette date.";
+        }
 
         if (self::blocage($demande)) {
-            $erreurs[] = ["Le bungalow est fermé à cette date"];
+            $erreurs[] = "Le bungalow est fermé à cette date.";
         }
 
         return $erreurs;

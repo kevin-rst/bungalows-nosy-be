@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\ValidationDemande;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -58,25 +59,37 @@ Flight::route('POST /devis', function (): void {
     $jour = jourDuFormulaire();
 
     $db = Base::ouvrir();
-    $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $stmt = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $stmt->execute([$saisie['id_bungalow']]);
     $bungalow = $stmt->fetch();
     $capacite = $bungalow ? (int) $bungalow['capacite'] : null;
 
     $erreurs = ValidationDemande::valider($saisie, $jour, $capacite);
-    $erreurDisponibilite = Disponibilite::estDisponible($saisie);
-    
-    if ($erreurs !== [] || $erreurDisponibilite !== []) {
+
+    if ($erreurs === []) {
+        $erreurs = Disponibilite::estDisponible($saisie);
+    }
+
+    if ($erreurs !== []) {
         page([
             'saisie' => $saisie,
-            'resultat' => ['erreurs' => $erreurs + $erreurDisponibilite],
+            'resultat' => ['erreurs' => $erreurs],
         ]);
         return;
     }
 
+    $prixNuits = Tarification::calculerPrixNuits($db, (int) $bungalow['prix_base'], $saisie['arrivee'], $saisie['depart']);
+
     page([
         'saisie' => $saisie,
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'resultat' => [
+            'lignes' => [
+                ['Nombre de nuits', (string) count($prixNuits['detail'])],
+                ['Sous-total', $prixNuits['sous_total']],
+            ],
+            'detail' => $prixNuits['detail'],
+            'reservable' => false,
+        ],
     ]);
 });
 
