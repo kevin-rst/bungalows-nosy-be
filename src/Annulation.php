@@ -75,12 +75,15 @@ final class Annulation
             return ['ok' => false, 'erreur' => "Impossible d'annuler : le séjour est déjà terminé."];
         }
 
+        $hauteSaison = Tarification::coefficientSaison($db, (string) $reservation['arrivee']) === 150;
+
         $calcul = self::calculer(
             $db,
             (int) $reservation['net'],
             (int) $reservation['verse'],
             (string) $reservation['arrivee'],
-            $dateAnnulation
+            $dateAnnulation,
+            $hauteSaison
         );
 
         $update = $db->prepare(
