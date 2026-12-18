@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\ValidationDemande;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -63,7 +64,8 @@ Flight::route('POST /devis', function (): void {
     $capacite = $bungalow ? (int) $bungalow['capacite'] : null;
 
     $erreurs = ValidationDemande::valider($saisie, $jour, $capacite);
-
+    $valid = Disponibilite::estDisponible($saisie);
+  
     if ($erreurs !== []) {
         page([
             'saisie' => $saisie,
