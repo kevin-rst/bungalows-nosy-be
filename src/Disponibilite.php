@@ -35,4 +35,9 @@ final class Disponibilite
 
         return true;
     }
+
+    public static function estDisponible($demande) 
+    {
+        return self::chevauche($demande) && self::blocage($demande);
+    }
 }

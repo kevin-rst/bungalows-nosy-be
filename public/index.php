@@ -54,7 +54,7 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function() {
     $demande = demande();
-    $valid = Disponibilite::blocage($demande);
+    $valid = Disponibilite::estDisponible($demande);
 
     if ($valid) {
         page([
