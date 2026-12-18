@@ -23,7 +23,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3   | 18/12 12h44   | 1      | Fonction estDisponible()                                | e994634        |                                                                                  |          |
 | 4   | 18/12 13h43   | 2      | Creation relation                                       | 59075b9        |                                                                                  |          |
 | 5   | 18/12 14h05   | 2      | Ajouter fonction, getNbSejour()                         | 20532db        |                                                                                  |          |
-| 6   | 18/12 14h20   | 2      | Ajouter fonction, aUneNuitHauteSaison() et getRemises() |                |                                                                                  |          |
+| 6   | 18/12 14h20   | 2      | Ajouter fonction, aUneNuitHauteSaison() et getRemises() | 48d69a9        |                                                                                  |          |
+| 7   | 18/12 14h41   | 2      | Ajouter fonction getActualRemise()                      |                |                                                                                  |          |
 
 ## Relectures croisées
 

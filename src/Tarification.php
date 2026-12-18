@@ -76,4 +76,23 @@ final class Tarification
 
         return $remises;
     } 
+
+    public static function getActualRemise($demande, $dateJour)
+    {
+        $remises = self::getRemises($demande, $dateJour);
+        if (empty($remises)) {
+            return null;
+        }
+
+        $meilleure = $remises[0];
+        foreach ($remises as $remise) {
+            if ( $remise['valeur_remise'] > $meilleure['valeur_remise']
+                || ($remise['valeur_remise'] === $meilleure['valeur_remise'] && $remise['libelle'] === 'longue duree')
+            ) {
+                $meilleure = $remise;
+            }
+        }
+
+        return $meilleure;
+    }
 }

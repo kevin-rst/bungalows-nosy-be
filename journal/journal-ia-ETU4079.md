@@ -16,13 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N°                                   | Heure       | Outil et modèle     | Demande (résumé en une phrase)             | Réponse : gardée, modifiée ou rejetée | Vos modifications                           | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-| ------------------------------------- | ----------- | -------------------- | -------------------------------------------- | ----------------------------------------- | ------------------------------------------- | -------------------------------------------- | -------------- |
-| 0                                     | 2026-12-18  | Antigravity, ChatGPT | Condition de chevauchement de deux périodes | Modifiée                                 | Comparer date de départ avec date arrivée | Période 1: 2025-11-03 → 2025-11-06        | 96a3a77        |
-| Période 2: 2025-11-04 → 2025-11-07 | `a1b2c3d` |                      |                                              |                                           |                                             |                                              |                |
-| 1                                     |             |                      |                                              |                                           |                                             |                                              |                |
-| 2                                     |             |                      |                                              |                                           |                                             |                                              |                |
-| 3                                     |             |                      |                                              |                                           |                                             |                                              |                |
+| N° | Heure       | Outil et modèle     | Demande (résumé en une phrase)                                                      | Réponse : gardée, modifiée ou rejetée | Vos modifications                           | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+| --- | ----------- | -------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------- | -------------------------------------------- | -------------- |
+| 0   | 2026-12-18  | Antigravity, ChatGPT | Condition de chevauchement de deux périodes                                          | Modifiée                                 | Comparer date de départ avec date arrivée | Période 1: 2025-11-03 → 2025-11-06        | 96a3a77        |
+| 1   | 18/12 14h42 | ChatGPT              | Comment fait on pour savoir si toutes les colonnes d'un tableau sont identique ou non | rejetée                                  | Boucle et comparaison des indices i et i+1  |                                              |                |
+| 2   |             |                      |                                                                                       |                                           |                                             |                                              |                |
+| 3   |             |                      |                                                                                       |                                           |                                             |                                              |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
