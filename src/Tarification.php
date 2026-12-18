@@ -62,4 +62,35 @@ final class Tarification
             'detail' => $detail,
         ];
     }
+
+    public static function sejourMinimal(PDO $db, string $arrivee, string $depart): int
+    {
+        $min = 1;
+        $stmt = $db->prepare('
+            SELECT MAX(
+                COALESCE((SELECT sejour_min FROM saison WHERE ? BETWEEN debut AND fin LIMIT 1), 1),
+                COALESCE((SELECT MAX(nuits_min) FROM sejour_minimal WHERE ? BETWEEN debut AND fin), 1)
+            )
+        ');
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $mmJj = substr($nuit, 5, 5);
+            $stmt->execute([$mmJj, $mmJj]);
+            $min = max($min, (int) $stmt->fetchColumn());
+        }
+
+        return $min;
+    }
+
+    public static function verifierSejourMinimal(PDO $db, string $arrivee, string $depart): ?string
+    {
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        $min = self::sejourMinimal($db, $arrivee, $depart);
+
+        if ($nuits < $min) {
+            return "Séjour trop court : $min nuits minimum pour cette période ($nuits demandées).";
+        }
+
+        return null;
+    }
 }

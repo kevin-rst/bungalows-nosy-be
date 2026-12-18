@@ -68,6 +68,10 @@ Flight::route('POST /devis', function (): void {
 
     if ($erreurs === []) {
         $erreurs = Disponibilite::estDisponible($saisie);
+        $erreurSejourMin = Tarification::verifierSejourMinimal($db, $saisie['arrivee'], $saisie['depart']);
+        if ($erreurSejourMin !== null) {
+            $erreurs[] = $erreurSejourMin;
+        }
     }
 
     if ($erreurs !== []) {

@@ -22,7 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2   | 18/12 12h26   | 1      | Validation de durée et adulte                                                          | a4b04b6        | Vanille 0/1: refus    |          |
 | 3   | 18/12 13h54   | 2      | Création table `saison`et implémentation du calcul de prix selon la saison          | d8a6027        |                       |          |
 | 4   | 18/12 14h38   | 2      | Crétion de la table `weekend`et ajustement du calcul de prix selon saison et weekend | 283e2b9        |                       |          |
-| 5   | 18/12 14h48   | 2      | Affichage des prix et du sous-total                                                     |                |                       |          |
+| 5   | 18/12 14h48   | 2      | Affichage des prix et du sous-total                                                     | b2e01b7        |                       |          |
+| 6   | 18/12 15h02   | 2      | Création de la table `sejour_minimal`et validation de l'ecart de la demande          |                |                       |          |
 
 ## Relectures croisées
 
