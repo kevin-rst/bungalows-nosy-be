@@ -24,8 +24,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4   | 18/12 14h38   | 2      | Crétion de la table `weekend`et ajustement du calcul de prix selon saison et weekend | 283e2b9        | A, B, C dans le tableau de jeux d'essai du niveau 2 |          |
 | 5   | 18/12 14h48   | 2      | Affichage des prix et du sous-total                                                     | b2e01b7        | A, B, C dans le tableau de jeux d'essai du niveau 2 |          |
 | 6   | 18/12 15h02   | 2      | Création de la table `sejour_minimal`et validation de l'ecart de la demande          | 24ed999        | Vanille 3/1 (24-12-2027 / 27-12-2027): refus        |          |
-| 7   | 18/12 16h07   | 3      | Crétion de la table `penalite_annulation`et la regle d'annulationd'une reservation  | 1d147fe        |                                                     |          |
-| 8   | 18/12 16h16   | 3      | Verification si l'arrivee est en haute saison pour calculer la penalite d'annulation    |                |                                                     |          |
+| 7   | 18/12 16h07   | 3      | Crétion de la table `penalite_annulation`et la regle d'annulationd'une reservation  | 1d147fe        | Jeux d'essai d'annulation dans niveau 3             |          |
+| 8   | 18/12 16h16   | 3      | Verification si l'arrivee est en haute saison pour calculer la penalite d'annulation    | c45667b        | Jeux d'essai d'annulation dans niveau 3             |          |
 
 ## Relectures croisées
 
