@@ -20,4 +20,19 @@ final class Disponibilite
 
         return true;
     }
+
+    public static function blocage($demande)
+    {
+        $db = Base::ouvrir();
+        $query = "SELECT * FROM fermeture WHERE id_bungalow = ? AND debut < ? AND fin > ?";
+        $stmt = $db->prepare($query);
+        $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
+        $resultat = $stmt->fetchAll();
+
+        if (!empty($resultat)) {
+            return false;
+        }
+
+        return true;
+    }
 }
