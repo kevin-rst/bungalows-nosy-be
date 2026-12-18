@@ -39,6 +39,29 @@ CREATE TABLE reservation (
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
 
+CREATE TABLE type_remise (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL
+);
+
+CREATE TABLE remise (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_type_remise INTEGER NOT NULL REFERENCES type_remise(id),
+    valeur_remise INTEGER NOT NULL,
+    condition INTEGER
+);
+
+CREATE TABLE taxe (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    valeur INTEGER NOT NULL,
+    nbNuit INTEGER  
+);
+
+CREATE TABLE acompte (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    taux INTEGER(10,2) NOT NULL,
+    ecart_nuit INTEGER NOT NULL
+);
 -- Périodes de saison (bornes MM-JJ incluses, répétées chaque année).
 CREATE TABLE saison (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,

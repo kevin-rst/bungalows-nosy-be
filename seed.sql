@@ -18,6 +18,17 @@ INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adulte
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-05-11', '2026-05-14', 4, 0, 'CONFIRMEE', 855000, 24000, 257000, '2026-04-01'),
  (3, 'Randria Faly', 'faly@exemple.mg', '2026-09-07', '2026-09-10', 4, 2, 'CONFIRMEE', 1125000, 24000, 338000, '2026-08-01');
 
+INSERT INTO type_remise (libelle) VALUES ('longue duree'), ('fidelite');
+
+INSERT INTO remise (id_type_remise, valeur_remise, condition) VALUES 
+(1, 10, 7),
+(1, 15, 14),
+(2, 5, 2),
+(2, 8, 5);
+
+INSERT INTO taxe (valeur, nbNuit) VALUES (2000, 7);
+
+INSERT INTO acompte (taux, ecart_nuit) VALUES (30, 7);
 INSERT INTO saison (nom, coefficient, debut, fin, sejour_min) VALUES
  ('haute',   150, '01-01', '01-05', 3),
  ('basse',   100, '01-06', '04-30', 1),
