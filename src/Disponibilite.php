@@ -15,10 +15,10 @@ final class Disponibilite
         $resultat = $stmt->fetchAll();
 
         if (!empty($resultat)) {
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     }
 
     public static function blocage($demande)
@@ -30,10 +30,10 @@ final class Disponibilite
         $resultat = $stmt->fetchAll();
 
         if (!empty($resultat)) {
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     }
 
     public static function estDisponible($demande) 
