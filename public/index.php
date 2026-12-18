@@ -64,12 +64,12 @@ Flight::route('POST /devis', function (): void {
     $capacite = $bungalow ? (int) $bungalow['capacite'] : null;
 
     $erreurs = ValidationDemande::valider($saisie, $jour, $capacite);
-    $valid = Disponibilite::estDisponible($saisie);
-  
-    if ($erreurs !== []) {
+    $erreurDisponibilite = Disponibilite::estDisponible($saisie);
+    
+    if ($erreurs !== [] || $erreurDisponibilite !== []) {
         page([
             'saisie' => $saisie,
-            'resultat' => ['erreurs' => $erreurs],
+            'resultat' => ['erreurs' => $erreurs + $erreurDisponibilite],
         ]);
         return;
     }

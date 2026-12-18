@@ -38,6 +38,14 @@ final class Disponibilite
 
     public static function estDisponible($demande) 
     {
-        return self::chevauche($demande) && self::blocage($demande);
+        if (chevauche($demande)) {
+            return ["Une réservation a déjà été confirmée à cette date."];
+        } 
+
+        if (blocage($demande)) {
+            return ["Le bungalow est fermé à cette date"];
+        }
+
+        return [];
     }
 }
