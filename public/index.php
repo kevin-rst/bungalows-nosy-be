@@ -57,7 +57,14 @@ Flight::route('POST /', fn() => page());
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
-    $erreurs = ValidationDemande::validerDates($saisie, $jour);
+
+    $db = Base::ouvrir();
+    $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $stmt->execute([$saisie['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+    $capacite = $bungalow ? (int) $bungalow['capacite'] : null;
+
+    $erreurs = ValidationDemande::valider($saisie, $jour, $capacite);
 
     if ($erreurs !== []) {
         page([

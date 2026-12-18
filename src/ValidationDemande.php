@@ -5,6 +5,30 @@ namespace Bungalows;
 
 final class ValidationDemande
 {
+    public static function valider(array $demande, string $jour, ?int $capacite): array
+    {
+        $arrivee = (string) ($demande['arrivee'] ?? '');
+        $depart = (string) ($demande['depart'] ?? '');
+        $erreurs = self::validerDates($demande, $jour);
+
+        // Section 2.4 : si une date est invalide, seul ce refus s'affiche
+        if (Dates::lire($arrivee) === null || Dates::lire($depart) === null || Dates::lire($jour) === null) {
+            return $erreurs;
+        }
+
+        if ($capacite === null) {
+            $erreurs[] = 'Bungalow inexistant.';
+            return $erreurs;
+        }
+
+        $erreurCapacite = self::verifierCapacite($demande, $capacite);
+        if ($erreurCapacite !== null) {
+            $erreurs[] = $erreurCapacite;
+        }
+
+        return $erreurs;
+    }
+
     public static function validerDates(array $demande, string $jour): array
     {
         $arrivee = (string) ($demande['arrivee'] ?? '');
@@ -29,5 +53,22 @@ final class ValidationDemande
         }
 
         return $erreurs;
+    }
+
+    public static function verifierCapacite(array $demande, int $capacite): ?string
+    {
+        $adultes = (int) ($demande['adultes'] ?? 0);
+        $enfants = (int) ($demande['enfants'] ?? 0);
+
+        if ($adultes < 0 || $enfants < 0) {
+            return "Le nombre d'adultes et d'enfants ne peut pas être négatif.";
+        }
+
+        $places = $adultes + intdiv($enfants + 1, 2);
+        if ($places > $capacite) {
+            return "La capacité du bungalow ($capacite places) est dépassée ($places places nécessaires).";
+        }
+
+        return null;
     }
 }

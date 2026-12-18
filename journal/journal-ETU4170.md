@@ -15,12 +15,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée    | Hash du commit | Jeu d'essai vérifié | Remarque |
-| --- | ------------- | ------ | -------------------- | -------------- | --------------------- | -------- |
-| 0   | 18/12 10h50   | 1      | Validation des dates | `a1b2c3d`    | Vanille 2/0 : refus   |          |
-| 1   |               |        |                      |                |                       |          |
-| 2   |               |        |                      |                |                       |          |
-| 3   |               |        |                      |                |                       |          |
+| N° | Date et heure | Niveau | Tâche réalisée       | Hash du commit | Jeu d'essai vérifié | Remarque |
+| --- | ------------- | ------ | ----------------------- | -------------- | --------------------- | -------- |
+| 0   | 18/12 12h00   | 1      | Validation des dates    | 2177eb8        | Vanille 2/0 : refus   |          |
+| 1   | 18/12 12h17   | 1      | Validation de capacité |                | Ylang 2/1:<br />refus |          |
+| 2   |               |        |                         |                |                       |          |
+| 3   |               |        |                         |                |                       |          |
 
 ## Relectures croisées
 
