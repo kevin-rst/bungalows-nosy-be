@@ -9,43 +9,35 @@ final class Disponibilite
     public static function chevauche($demande)
     {
         $db = Base::ouvrir();
-        $query = "SELECT * FROM reservation WHERE id_bungalow = ? AND arrivee < ? AND depart > ? AND statut = 'CONFIRMEE'";
+        $query = "SELECT COUNT(*) FROM reservation WHERE id_bungalow = ? AND arrivee < ? AND depart > ? AND statut = 'CONFIRMEE'";
         $stmt = $db->prepare($query);
         $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
-        $resultat = $stmt->fetchAll();
-
-        if (!empty($resultat)) {
-            return true;
-        }
-
-        return false;
+        
+        return $stmt->fetchColumn() > 0;
     }
 
     public static function blocage($demande)
     {
         $db = Base::ouvrir();
-        $query = "SELECT * FROM fermeture WHERE id_bungalow = ? AND debut < ? AND fin > ?";
+        $query = "SELECT COUNT(*) FROM fermeture WHERE id_bungalow = ? AND debut < ? AND fin > ?";
         $stmt = $db->prepare($query);
         $stmt->execute([$demande['id_bungalow'], $demande['depart'], $demande['arrivee']]);
-        $resultat = $stmt->fetchAll();
 
-        if (!empty($resultat)) {
-            return true;
-        }
-
-        return false;
+        return $stmt->fetchColumn() > 0;
     }
 
     public static function estDisponible($demande) 
     {
-        if (self::chevauche($demande)) {
-            return ["Une réservation a déjà été confirmée à cette date."];
-        } 
+        $erreurs = [];
 
-        if (self::blocage($demande)) {
-            return ["Le bungalow est fermé à cette date"];
+        if (self::chevauche($demande)) {
+            $erreurs[] = "Une réservation a déjà été confirmée à cette date.";
         }
 
-        return [];
+        if (self::blocage($demande)) {
+            $erreurs[] = "Le bungalow est fermé à cette date.";
+        }
+
+        return $erreurs;
     }
 }
