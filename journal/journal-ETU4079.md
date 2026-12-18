@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure      | Niveau | Tâche réalisée                     | Hash du commit | Jeu d'essai vérifié                                                            | Remarque |
 | --- | ------------------ | ------ | ------------------------------------- | -------------- | -------------------------------------------------------------------------------- | -------- |
-| 0   | 2026-12-18 / 12:20 | 1      | Contrôle de chevauchement de séjour |                | Période 1: 2025-11-03 → 2025-11-06<br />Période 2: 2025-11-04 → 2025-11-07 |          |
+| 0   | 2026-12-18 / 12:20 | 1      | Contrôle de chevauchement de séjour | 07b71e9        | Période 1: 2025-11-03 → 2025-11-06<br />Période 2: 2025-11-04 → 2025-11-07 |          |
 | 1   |                    |        |                                       |                |                                                                                  |          |
 | 2   |                    |        |                                       |                |                                                                                  |          |
 | 3   |                    |        |                                       |                |                                                                                  |          |
