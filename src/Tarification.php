@@ -103,4 +103,16 @@ final class Tarification
 
         return $sousTotal - $valeurRemise;
     }
+
+    public static function getTaxes()
+    {
+        $db = Base::ouvrir();
+
+        $query = "SELECT * FROM taxe";
+        $stmt = $db->prepare($query);
+        $stmt->execute();
+        $resultat = $stmt->fetchAll();
+
+        return $resultat;
+    }
 }
