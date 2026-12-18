@@ -45,3 +45,9 @@ INSERT INTO saison (nom, coefficient, debut, fin, sejour_min) VALUES
 INSERT INTO sejour_minimal (debut, fin, nuits_min, motif) VALUES
  ('12-24', '12-31', 5, 'Fêtes de fin d''année'),
  ('01-01', '01-01', 5, 'Jour de l''An');
+
+INSERT INTO penalite_annulation (jours_min, pourcentage) VALUES
+ (14, 0),
+ (7,  30),
+ (2,  70),
+ (0,  100);

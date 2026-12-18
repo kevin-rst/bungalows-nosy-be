@@ -89,4 +89,11 @@ CREATE TABLE sejour_minimal (
     CHECK (fin >= debut)
 );
 
+-- Paliers de pénalité d'annulation (R13).
+CREATE TABLE penalite_annulation (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    jours_min   INTEGER NOT NULL CHECK (jours_min >= 0),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100)
+);
+
 
