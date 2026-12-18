@@ -8,7 +8,7 @@ use RuntimeException;
 
 final class Tarification
 {
-    public static function saisonPourNuit(PDO $db, string $nuit): array
+    public static function coefficientSaison(PDO $db, string $nuit): int
     {
         $mmJj = substr($nuit, 5, 5);
         $stmt = $db->prepare('SELECT nom, coefficient FROM saison WHERE ? BETWEEN debut AND fin LIMIT 1');
@@ -19,25 +19,40 @@ final class Tarification
             throw new RuntimeException("Aucune saison configurée pour la nuit $nuit.");
         }
 
-        return [
-            'nom' => (string) $ligne['nom'],
-            'coefficient' => (int) $ligne['coefficient'],
-        ];
+        return (int) $ligne['coefficient'];
     }
 
-    public static function prixNuitSaison(PDO $db, int $prixBase, string $nuit): int
+    public static function coefficientWeekEnd(PDO $db, string $nuit): int
     {
-        $saison = self::saisonPourNuit($db, $nuit);
-        return intdiv($prixBase * $saison['coefficient'] + 50, 100);
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new RuntimeException("Date de nuit invalide : $nuit.");
+        }
+
+        $jourSemaine = (int) $date->format('N');
+
+        $stmt = $db->prepare('SELECT coefficient FROM weekend WHERE jour = ? LIMIT 1');
+        $stmt->execute([$jourSemaine]);
+        $ligne = $stmt->fetch();
+
+        return $ligne ? (int) $ligne['coefficient'] : 100;
     }
 
-    public static function calculerPrixSaison(PDO $db, int $prixBase, string $arrivee, string $depart): array
+    public static function prixNuit(PDO $db, int $prixBase, string $nuit): int
+    {
+        $saison = self::coefficientSaison($db, $nuit);
+        $weekend = self::coefficientWeekEnd($db, $nuit);
+
+        return intdiv($prixBase * $saison * $weekend + 5000, 10000);
+    }
+
+    public static function calculerPrixNuits(PDO $db, int $prixBase, string $arrivee, string $depart): array
     {
         $detail = [];
         $sousTotal = 0;
 
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            $prix = self::prixNuitSaison($db, $prixBase, $nuit);
+            $prix = self::prixNuit($db, $prixBase, $nuit);
             $detail[] = [$nuit, $prix];
             $sousTotal += $prix;
         }

@@ -49,4 +49,10 @@ CREATE TABLE saison (
     CHECK (fin >= debut)
 );
 
+CREATE TABLE weekend (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour        INTEGER NOT NULL CHECK (jour BETWEEN 1 AND 7),
+    coefficient INTEGER NOT NULL CHECK (coefficient > 0)
+);
+
 

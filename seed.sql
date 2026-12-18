@@ -26,3 +26,7 @@ INSERT INTO saison (nom, coefficient, debut, fin) VALUES
  ('moyenne', 120, '09-16', '11-30'),
  ('basse',   100, '12-01', '12-14'),
  ('haute',   150, '12-15', '12-31');
+
+ INSERT INTO weekend (jour, coefficient) VALUES 
+ (5, 120),
+ (6, 120);
