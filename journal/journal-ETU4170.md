@@ -20,7 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0   | 18/12 12h00   | 1      | Validation des dates                                                           | 2177eb8        | Vanille 2/0 : refus   |          |
 | 1   | 18/12 12h17   | 1      | Validation de capacité                                                        | 34cc77e        | Ylang 2/1:<br />refus |          |
 | 2   | 18/12 12h26   | 1      | Validation de durée et adulte                                                 | a4b04b6        | Vanille 0/1: refus    |          |
-| 3   | 18/12 13h54   | 2      | Création table `saison`et implémentation du calcul de prix selon la saison |                |                       |          |
+| 3   | 18/12 13h54   | 2      | Création table `saison`et implémentation du calcul de prix selon la saison | d8a6027        |                       |          |
 
 ## Relectures croisées
 
